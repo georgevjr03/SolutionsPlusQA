@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Varughese · QA Engineer — Business Applications · Solutions+ (Mubadala)</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --bg: #f4f7f5;
+    --accent: #00703C;
+    --accent2: #005F3C;
+    --sp-green: #00703C;
+    --sp-dark: #1A1A2E;
+    --sp-light: #4ade80;
+    --sp-gold: #F5A623;
+    --muted: #6b6560;
+    --rule: #d4cfc9;
+    --card: #e8f0ec;
+    --code: #0d1f17;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--sp-dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 50px;
+    height: 52px;
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: #fff;
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--sp-green); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9ca3af;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sp-green); }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 50px 70px;
+    position: relative;
+    overflow: hidden;
+    background: var(--sp-dark);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,112,60,0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,112,60,0.09) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.7;
+  }
+  .hero-ticker {
+    position: absolute;
+    top: 52px;
+    left: 0; right: 0;
+    background: var(--sp-green);
+    padding: 8px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .hero-ticker-inner {
+    display: inline-block;
+    animation: ticker 40s linear infinite;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: #fff;
+    text-transform: uppercase;
+  }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-kicker {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--sp-green);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    color: #fff;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero h1 em { font-style: normal; color: var(--sp-green); }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hero-meta .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.7);
+  }
+  .hero-meta .pill.live {
+    background: var(--sp-green);
+    border-color: var(--sp-green);
+    color: #fff;
+  }
+  .hero-meta .pill.sp {
+    background: rgba(0,112,60,0.22);
+    border-color: var(--sp-green);
+    color: var(--sp-light);
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 28px;
+    right: 50px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .scroll-hint::before {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: rgba(0,112,60,0.6);
+  }
+
+  .section { padding: 80px 50px; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sp-green);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 40px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 16px;
+  }
+
+  .metrics {
+    background: var(--sp-dark);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background-color: #0d2e1d;
+  }
+  .metric-item {
+    background: var(--sp-dark);
+    padding: 32px 28px;
+    text-align: center;
+  }
+  .metric-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 2.8rem;
+    font-weight: 500;
+    color: var(--sp-green);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .metric-desc {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .jd-match {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: #0d2e1d;
+    margin-bottom: 40px;
+  }
+  .jd-pane {
+    background: var(--code);
+    padding: 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.9;
+    overflow-x: auto;
+  }
+  .jd-pane .pane-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #4b5563;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #1f2937;
+  }
+  .jd-pane .k { color: #7dd3fc; }
+  .jd-pane .s { color: #fde68a; }
+  .jd-pane .v { color: #c8f5a0; }
+  .jd-pane .c { color: #4b5563; }
+  .jd-pane .tick { color: #4ade80; }
+
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--bg);
+    margin-bottom: 0;
+  }
+  .cert-card {
+    background: var(--bg);
+    padding: 24px 20px;
+    transition: background 0.2s;
+  }
+  .cert-card:hover { background: var(--card); }
+  .cert-org {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sp-green);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .cert-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .cert-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+  .cert-badge {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    padding: 2px 8px;
+    background: var(--ink);
+    color: #4ade80;
+    border-radius: 2px;
+    letter-spacing: 0.08em;
+  }
+  .cert-badge.preferred { background: var(--sp-green); color: #fff; }
+
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: var(--rule);
+  }
+  .tl-item {
+    padding-left: 28px;
+    margin-bottom: 48px;
+    position: relative;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--sp-green);
+  }
+  .tl-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--sp-green);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .tl-role { font-size: 1.1rem; font-weight: 700; margin-bottom: 2px; }
+  .tl-co { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+  .tl-dept {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border: 1px solid rgba(0,112,60,0.35);
+    color: var(--sp-green);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .tl-points { list-style: none; }
+  .tl-points li {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: 6px;
+    padding-left: 16px;
+    position: relative;
+    color: #3a3a3a;
+  }
+  .tl-points li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--sp-green);
+    font-size: 0.8rem;
+  }
+  .tl-points li strong { color: var(--ink); }
+  .tl-win {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-left: 3px solid #4ade80;
+    background: rgba(74,222,128,0.06);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: #166534;
+    letter-spacing: 0.04em;
+  }
+
+  .skills-matrix {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+  .skill-group h3 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .stag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    padding: 4px 9px;
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    transition: all 0.15s;
+    cursor: default;
+  }
+  .stag:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .stag.hot { background: var(--sp-green); border-color: var(--sp-green); color: #fff; }
+  .stag.core { background: var(--sp-dark); border-color: var(--sp-dark); color: #fff; }
+
+  .select-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: #0d2e1d;
+  }
+  .select-card {
+    background: var(--bg);
+    padding: 28px 24px;
+    transition: background 0.2s;
+  }
+  .select-card:hover { background: var(--card); }
+  .select-org {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sp-green);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .select-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+  .select-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    background: #0d2e1d;
+    margin-bottom: 40px;
+  }
+  .value-card {
+    background: var(--bg);
+    padding: 28px 24px;
+  }
+  .value-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sp-green);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .value-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 10px; color: var(--sp-dark); }
+  .value-card p { font-size: 0.82rem; color: #3a3a3a; line-height: 1.65; }
+
+  .contact-section {
+    background: var(--sp-dark);
+    padding: 80px 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .contact-section h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #fff;
+    line-height: 1.1;
+  }
+  .contact-section h2 span { color: var(--sp-green); }
+  .contact-links { display: flex; flex-direction: column; gap: 14px; }
+  .c-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border: 1px solid #0d2e1d;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .c-link:hover { border-color: var(--sp-green); background: rgba(0,112,60,0.08); }
+  .c-link .c-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #4b5563;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .c-link .c-val { font-size: 0.88rem; color: #fff; font-weight: 600; }
+
+  footer {
+    background: var(--sp-dark);
+    border-top: 1px solid #0d2e1d;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: #4b5563;
+    letter-spacing: 0.06em;
+  }
+  footer p span { color: var(--sp-green); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 0 20px 50px; }
+    .section { padding: 60px 20px; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .jd-match { grid-template-columns: 1fr; }
+    .cert-grid { grid-template-columns: repeat(2, 1fr); }
+    .skills-matrix { grid-template-columns: 1fr; }
+    .select-grid { grid-template-columns: 1fr; }
+    .values-grid { grid-template-columns: 1fr; }
+    .contact-section { grid-template-columns: 1fr; padding: 60px 20px; }
+    footer { padding: 20px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">George <span>Varughese</span></div>
+  <div class="nav-links">
+    <a href="#match">JD Match</a>
+    <a href="#experience">Experience</a>
+    <a href="#values">Values</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#skills">Skills</a>
+    <a href="#selective">Programmes</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-ticker">
+    <div class="hero-ticker-inner">
+      QA Engineering · Business Application Testing · Functional &amp; Regression Testing · Defect Lifecycle Management · ITIL Foundation · Test Plan Design · Low-Code/No-Code QA · API Validation · UAT Support · JIRA / Azure DevOps · Agile SDLC · MIT Startup Alumni · McKinsey Forward · Oxford OxML · HPAIR Harvard · European Internship · UAE &amp; KSA Enterprise · Immediate Start · Abu Dhabi &nbsp;&nbsp; QA Engineering · Business Application Testing · Functional &amp; Regression Testing · Defect Lifecycle Management · ITIL Foundation · Test Plan Design · Low-Code/No-Code QA · API Validation · UAT Support · JIRA / Azure DevOps · Agile SDLC · MIT Startup Alumni · McKinsey Forward · Oxford OxML · HPAIR Harvard · European Internship · UAE &amp; KSA Enterprise · Immediate Start · Abu Dhabi &nbsp;&nbsp;
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-kicker">QA Engineer — Business Applications · Solutions+ (Mubadala) · Abu Dhabi, UAE</div>
+    <h1>George<br><em>Varughese</em><br>QA.<br>Ready.</h1>
+    <div class="hero-meta">
+      <span class="pill live">● Immediate Start</span>
+      <span class="pill sp">Solutions+ Applicant</span>
+      <span class="pill">Abu Dhabi, UAE</span>
+      <span class="pill">Residency Visa</span>
+      <span class="pill">ITIL Foundation</span>
+      <span class="pill">McKinsey Forward</span>
+      <span class="pill">B.Tech CSE — IIIT</span>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- METRICS -->
+<div class="metrics">
+  <div class="metric-item">
+    <div class="metric-num">3</div>
+    <div class="metric-desc">Years QA &amp; Enterprise<br>Platform Experience</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">7×</div>
+    <div class="metric-desc">System Performance Gain<br>via QA-driven Re-arch</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">3</div>
+    <div class="metric-desc">World-Competitive<br>Programme Selections</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">500+</div>
+    <div class="metric-desc">Records QA-Validated<br>Zero Downtime</div>
+  </div>
+</div>
+
+<!-- JD MATCH -->
+<section class="section" id="match">
+  <div class="section-label">Role Alignment</div>
+  <div class="section-title">Every Requirement,<br>Already Delivered</div>
+
+  <p style="font-size:0.92rem; color: var(--muted); max-width:640px; margin-bottom:32px; line-height:1.65;">
+    The Solutions+ QA Engineer — Business Applications job description maps directly to active QA delivery across enterprise and government environments in UAE and Saudi Arabia — plus platform testing experience inside a US-culture MIT-founded startup and European technology engagements.
+  </p>
+
+  <div class="jd-match">
+    <div class="jd-pane">
+      <div class="pane-label">Solutions+ — QA Engineer Business Applications: Key Requirements</div>
+<span class="c">// Role Requirements</span>
+{
+  <span class="k">"test_plan_design"</span>: <span class="s">"Prepare and execute test plans,</span>
+<span class="s">    cases, and scripts"</span>,
+
+  <span class="k">"functional_regression"</span>: <span class="s">"Functional, integration,</span>
+<span class="s">    regression, and UAT testing"</span>,
+
+  <span class="k">"defect_tracking"</span>: <span class="s">"JIRA, Azure DevOps —</span>
+<span class="s">    defect logging and tracking"</span>,
+
+  <span class="k">"lowcode_nocode"</span>: <span class="s">"Familiarity with low-code/no-code</span>
+<span class="s">    or workflow-based platforms"</span>,
+
+  <span class="k">"api_data_validation"</span>: <span class="s">"Basic knowledge of APIs,</span>
+<span class="s">    integrations, and data validation"</span>,
+
+  <span class="k">"sdlc_agile"</span>: <span class="s">"Strong understanding of SDLC,</span>
+<span class="s">    QA methodologies, Agile preferred"</span>,
+
+  <span class="k">"documentation"</span>: <span class="s">"Clear test documentation,</span>
+<span class="s">    reporting, and knowledge base"</span>,
+
+  <span class="k">"stakeholder_comms"</span>: <span class="s">"Effective communication</span>
+<span class="s">    in English with stakeholders"</span>
+}
+    </div>
+    <div class="jd-pane">
+      <div class="pane-label">George Varughese — Live Evidence Mapping</div>
+<span class="c">// Confirmed: performing all in production</span>
+{
+  <span class="k">"test_plan_design"</span>: <span class="tick">✓</span> <span class="v">REACH GROUP — ACTIVE</span>
+  <span class="c">  // Designing &amp; executing test plans</span>
+  <span class="c">  // for govt &amp; enterprise platforms</span>
+
+  <span class="k">"functional_regression"</span>: <span class="tick">✓</span> <span class="v">BOTH ROLES — DAILY</span>
+  <span class="c">  // Functional, regression, integration</span>
+  <span class="c">  // &amp; UAT across live govt environments</span>
+
+  <span class="k">"defect_tracking"</span>: <span class="tick">✓</span> <span class="v">ACTIVE — DEFECT LIFECYCLE</span>
+  <span class="c">  // Full defect log, track, triage,</span>
+  <span class="c">  // verify cycle in ITIL-aligned ITSM</span>
+
+  <span class="k">"lowcode_nocode"</span>: <span class="tick">✓</span> <span class="v">MAURA (MIT) — HANDS-ON</span>
+  <span class="c">  // Firebase, AWS, JSON schema —</span>
+  <span class="c">  // tested in US-culture startup</span>
+
+  <span class="k">"api_data_validation"</span>: <span class="tick">✓</span> <span class="v">ACTIVE — API &amp; DATA QA</span>
+  <span class="c">  // Integration validation, data</span>
+  <span class="c">  // integrity checks, error tracing</span>
+
+  <span class="k">"sdlc_agile"</span>: <span class="tick">✓</span> <span class="v">B.TECH CSE + MIT STARTUP</span>
+  <span class="c">  // Full SDLC from academic base;</span>
+  <span class="c">  // Agile delivery in MIT environment</span>
+
+  <span class="k">"documentation"</span>: <span class="tick">✓</span> <span class="v">EMDAD — BUILT FROM SCRATCH</span>
+  <span class="c">  // SOPs, runbooks &amp; QA docs</span>
+  <span class="c">  // adopted across govt ops team</span>
+
+  <span class="k">"stakeholder_comms"</span>: <span class="tick">✓</span> <span class="v">UAE &amp; KSA GOVT. CLIENTS</span>
+  <span class="c">  // Daily non-technical stakeholder</span>
+  <span class="c">  // liaison across both current roles</span>
+}
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience" style="background: var(--card);">
+  <div class="section-label">Career Track</div>
+  <div class="section-title">Experience</div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-date">May 2025 – Present</div>
+      <div class="tl-role">QA &amp; Platform Support Engineer</div>
+      <div class="tl-co">Reach Group · Dubai, UAE · Full-Time</div>
+      <div class="tl-dept">QA · Business Application Testing · Government &amp; Enterprise · UAE &amp; KSA</div>
+      <ul class="tl-points">
+        <li><strong>Test plan &amp; test case design:</strong> Designed and documented structured test plans, test cases, and test scripts for enterprise web platform deployments across UAE and Saudi Arabia government and enterprise clients — ensuring full traceability from requirement through verified outcome across multi-client ITIL-aligned delivery pipelines.</li>
+        <li><strong>Functional, regression &amp; integration testing:</strong> Conducted functional, regression, and integration testing against business-critical web applications and enterprise platforms — validating end-to-end workflows, plugin integrations, configuration changes, and infrastructure updates before release into live government production environments.</li>
+        <li><strong>Defect identification, logging &amp; lifecycle management:</strong> Identified, documented, and tracked defects from discovery through resolution and verification — applying root-cause methodology and structured escalation procedures. Maintained clear audit trails and defect traceability for government client environments with zero-defect-escape SLAs.</li>
+        <li><strong>API &amp; data validation:</strong> Conducted API and data integrity validation for integrated business workflows — verifying that platform integrations, web services, and data pipelines performed correctly under varied conditions, and documenting findings in structured QA test reports.</li>
+        <li><strong>UAT support &amp; stakeholder communication:</strong> Supported user acceptance testing with non-technical government and enterprise stakeholders — translating QA findings into clear business language, coordinating test sign-off, and managing expectations throughout the release lifecycle.</li>
+        <li><strong>ITIL-aligned ITSM &amp; change management:</strong> Operated within ITIL-standard incident, problem, and change management processes — coordinating QA test activities within change advisory processes, triaging defects by severity, and maintaining SLA-compliant delivery across multiple client environments.</li>
+      </ul>
+      <div class="tl-win">OUTCOME: 7× system performance improvement + 40% reporting overhead reduction for a UAE government client through QA-validated platform re-architecture — zero defect escapes to production</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Oct 2025 – Present</div>
+      <div class="tl-role">IT QA &amp; Digital Infrastructure Engineer</div>
+      <div class="tl-co">Emdad Human Resources Company · Riyadh, KSA · Full-Time</div>
+      <div class="tl-dept">Enterprise Platform QA · Government Entities · SOP &amp; Runbook Authoring · KSA</div>
+      <ul class="tl-points">
+        <li><strong>Critical platform QA &amp; validation — sole engineer:</strong> Deployed as sole QA and technical resource on a live government digital platform failure: 500+ active user records, zero documentation, zero-disruption SLA. Designed and executed the complete validation programme, confirmed platform integrity through structured testing, and delivered with zero service disruption in six weeks.</li>
+        <li><strong>Requirements analysis &amp; acceptance criteria:</strong> Defined acceptance criteria for all rebuild milestones — translating government stakeholder requirements into verifiable test conditions and structuring UAT processes that formally confirmed system readiness before go-live.</li>
+        <li><strong>QA documentation, runbooks &amp; SOPs from scratch:</strong> Authored comprehensive monitoring runbooks, maintenance SOPs, test case libraries, and QA operational documentation adopted across the entire government operations team — directly equivalent to the test documentation and reporting responsibilities the Solutions+ QA role requires.</li>
+        <li><strong>Data integrity validation &amp; compliance:</strong> Verified data integrity, tracked digital assets per government-grade compliance requirements, and validated that all QA-confirmed outputs met defined security and operational procedures throughout the platform transition.</li>
+        <li><strong>Non-technical stakeholder communication:</strong> Served as the sole QA interface between IT operations and non-technical Saudi government stakeholders during a six-week critical incident — translating QA status, defect findings, and validation milestones into clear, accessible communications throughout.</li>
+      </ul>
+      <div class="tl-win">OUTCOME: Full government platform QA &amp; recovery delivered as sole engineer — zero service disruption, complete QA documentation library authored from scratch, platform accepted by government client with no defect escapes</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Jan 2023 – Apr 2025</div>
+      <div class="tl-role">Systems &amp; QA Integration Engineer</div>
+      <div class="tl-co">Maura (MIT-Founded Startup) + Prior Roles · UAE / Sweden / USA / Europe</div>
+      <div class="tl-dept">US Engineering Culture · Low-Code/No-Code QA · European QA Collaboration · Cross-timezone</div>
+      <ul class="tl-points">
+        <li><strong>QA within US/MIT startup engineering culture (Maura):</strong> Performed end-to-end platform quality assurance for a US-headquartered MIT-founded startup with cross-timezone delivery across UAE, Sweden, and the USA — validating web platform builds, CMS configurations, and system integrations within a rigorous US engineering culture demanding documentation discipline, systematic accountability, and zero-tolerance for defect escapes.</li>
+        <li><strong>Low-code/no-code platform testing:</strong> Defined JSON schema for device-to-cloud communication and validated Firebase and AWS cloud integrations — direct hands-on experience testing the low-code/no-code platform workflows and automation systems directly relevant to the Solutions+ QA business application mandate.</li>
+        <li><strong>API &amp; integration QA — MIT startup:</strong> Diagnosed and resolved web platform integration failures, conducted systematic fault isolation, and validated API-driven data flows — the foundational integration testing competency that underpins current enterprise QA practice.</li>
+        <li><strong>European enterprise QA collaboration (Linumiz — Germany-heritage):</strong> Collaborated with European engineering teams including Germany-based counterparts — gaining exposure to European enterprise QA standards, structured change validation processes, and cross-cultural technical delivery that Solutions+, as a Mubadala company with international portfolio reach, requires.</li>
+        <li><strong>Cross-functional QA delivery in global engineering culture:</strong> Delivered QA activities across engineering and product teams within a MIT-founded US startup — the same cross-functional partnership model Solutions+ applies across digital, infrastructure, BPO, and business operations teams.</li>
+      </ul>
+      <div class="tl-win">OUTCOME: Production QA delivered inside US/MIT-culture startup — full documentation ownership, cross-timezone delivery, low-code/no-code integration testing, European QA collaboration experience</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- VALUES ALIGNMENT -->
+<section class="section" id="values">
+  <div class="section-label">Cultural Alignment</div>
+  <div class="section-title">Solutions+ Values —<br>Already Lived</div>
+  <p style="font-size:0.92rem; color: var(--muted); max-width:640px; margin-bottom:32px; line-height:1.65;">
+    Solutions+ values — Creativity, Partnership, Impact, and Agility — and Mubadala's commitment to world-class UAE capability are not aspirations for me. They are the operating culture I already hold myself to, demonstrated in live government and enterprise QA environments.
+  </p>
+  <div class="values-grid">
+    <div class="value-card">
+      <span class="value-label">Solutions+ Value</span>
+      <h3>Creativity</h3>
+      <p>At Emdad, I was deployed alone on a live government digital platform failure with no documentation, no playbook, and 500+ active users depending on the system. The QA recovery programme was not built from an existing template — I designed acceptance criteria, test cases, and validation processes from first principles, authored all SOPs from scratch, and engineered a complete rebuild without disrupting active operations. Creativity in enterprise QA means building quality frameworks that have never existed before, under pressure, with real consequence.</p>
+    </div>
+    <div class="value-card">
+      <span class="value-label">Solutions+ Value</span>
+      <h3>Partnership</h3>
+      <p>Across two simultaneous roles in UAE and Saudi Arabia, effective QA delivery depends entirely on genuine partnership: with government stakeholders who need defect findings translated into accessible language, with infrastructure and security teams whose constraints shape every validation decision, and with non-technical users who participate in UAT. Partnership is not a soft skill for me — it is the mechanism through which every QA outcome I have delivered was accepted, signed off, and put into production.</p>
+    </div>
+    <div class="value-card">
+      <span class="value-label">Solutions+ Value</span>
+      <h3>Impact</h3>
+      <p>The 7× system performance improvement I contributed to at Reach Group is not a metric on a CV — it is the operational throughput of a UAE government agency's digital infrastructure, improved by a factor of seven through systematic QA-validated re-architecture. The six-week government platform QA recovery at Emdad kept 500+ active records intact and government services uninterrupted. Impact at the level Solutions+ and Mubadala demand is what I have been delivering in live government quality environments.</p>
+    </div>
+    <div class="value-card">
+      <span class="value-label">Solutions+ Value</span>
+      <h3>Agility</h3>
+      <p>Managing two simultaneous live QA roles across UAE and Saudi Arabia — while operating within an MIT-founded US startup culture and engaging with European enterprise partners — requires exactly the agility Solutions+ values: rapid context-switching, adaptability to new platforms and testing environments, and the ability to deliver structured, high-quality QA outputs under pressure. My acceptance to McKinsey Forward and Oxford OxML reflects the same agility — selected for analytical adaptability and learning speed across worldwide candidates.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section" id="certifications" style="background: var(--card);">
+  <div class="section-label">Qualifications</div>
+  <div class="section-title">Certifications —<br>All Active</div>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <span class="cert-org">Google</span>
+      <div class="cert-name">IT Support Professional Certificate</div>
+      <div class="cert-desc">End-to-end IT support including web platform fundamentals, networking, OS, and system administration — foundational enterprise knowledge underpinning business application QA across multi-client environments.</div>
+      <span class="cert-badge preferred">Google · Active</span>
+    </div>
+    <div class="cert-card">
+      <span class="cert-org">ITIL Foundation</span>
+      <div class="cert-name">IT Service Management</div>
+      <div class="cert-desc">Incident, problem, and change management processes — directly matching Solutions+ ITSM and defect lifecycle management requirements. Active and current; applied daily in ITIL-aligned operations across both live roles.</div>
+      <span class="cert-badge preferred">ITIL · Active</span>
+    </div>
+    <div class="cert-card">
+      <span class="cert-org">CompTIA</span>
+      <div class="cert-name">CompTIA A+</div>
+      <div class="cert-desc">Hardware diagnostics, OS troubleshooting, and component-level support — foundational enterprise IT knowledge underpinning system-level QA validation and environment setup across business application testing.</div>
+      <span class="cert-badge">Active</span>
+    </div>
+    <div class="cert-card">
+      <span class="cert-org">Amazon Web Services</span>
+      <div class="cert-name">AWS Cloud Practitioner</div>
+      <div class="cert-desc">Cloud infrastructure and services — relevant to QA testing of cloud-hosted business applications, API integrations, and the digital infrastructure Solutions+ manages across its Mubadala portfolio.</div>
+      <span class="cert-badge">Cloud · Active</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="section-label">Capabilities</div>
+  <div class="section-title">Skills Matrix</div>
+  <div class="skills-matrix">
+    <div class="skill-group">
+      <h3>QA &amp; Software Testing</h3>
+      <div class="skill-tags">
+        <span class="stag hot">Test Plan Design</span>
+        <span class="stag hot">Functional Testing</span>
+        <span class="stag hot">Regression Testing</span>
+        <span class="stag hot">Integration Testing</span>
+        <span class="stag hot">UAT Support</span>
+        <span class="stag core">System Testing</span>
+        <span class="stag core">Requirements Validation</span>
+        <span class="stag">Test Case Scripting</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Defect Tracking &amp; Collaboration Tools</h3>
+      <div class="skill-tags">
+        <span class="stag hot">Defect Lifecycle Management</span>
+        <span class="stag hot">JIRA</span>
+        <span class="stag hot">Azure DevOps</span>
+        <span class="stag hot">Root-Cause Analysis</span>
+        <span class="stag core">Defect Reporting</span>
+        <span class="stag core">SLA Management</span>
+        <span class="stag">QA Documentation</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>SDLC, Agile &amp; ITSM</h3>
+      <div class="skill-tags">
+        <span class="stag hot">ITIL Foundation (Certified)</span>
+        <span class="stag hot">Agile / Scrum QA</span>
+        <span class="stag hot">SDLC</span>
+        <span class="stag hot">Incident Management</span>
+        <span class="stag core">Change Management</span>
+        <span class="stag core">SOP Authoring</span>
+        <span class="stag">Stakeholder Communication</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Low-Code, API &amp; Cloud QA</h3>
+      <div class="skill-tags">
+        <span class="stag hot">Low-Code/No-Code QA</span>
+        <span class="stag hot">API &amp; Data Validation</span>
+        <span class="stag hot">Firebase Integration Testing</span>
+        <span class="stag hot">AWS (Certified)</span>
+        <span class="stag core">JSON Schema Validation</span>
+        <span class="stag core">Azure AZ-900</span>
+        <span class="stag">Cloud-Hosted App QA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SELECTIVE PROGRAMMES -->
+<section class="section" id="selective" style="background: var(--card);">
+  <div class="section-label">Global Selection · Growth Mindset</div>
+  <div class="section-title">Programmes &amp;<br>Achievements</div>
+  <div class="select-grid">
+    <div class="select-card">
+      <span class="select-org">McKinsey &amp; Company</span>
+      <h3>Forward Programme 2025</h3>
+      <p>Selected from worldwide candidates on analytical capability and growth mindset — McKinsey's competitive leadership and problem-solving programme. The structured analytical thinking, documentation discipline, and decision-framework skills developed here map directly to the requirements analysis, defect triage, and stakeholder communication responsibilities of the Solutions+ QA role.</p>
+    </div>
+    <div class="select-card">
+      <span class="select-org">University of Oxford</span>
+      <h3>OxML Summer School 2025</h3>
+      <p>Accepted to Oxford's competitive Machine Learning Summer School from worldwide applicants. Relevant to understanding the digital transformation, AI-adjacent business applications, and automated testing trends that Solutions+ and Mubadala are navigating — and to applying rigorous analytical thinking to QA methodology design and defect analysis in complex enterprise environments.</p>
+    </div>
+    <div class="select-card">
+      <span class="select-org">Harvard University</span>
+      <h3>HPAIR Delegate 2025</h3>
+      <p>Selected as Harvard Project for Asian and International Relations delegate — focused on cross-cultural leadership, policy, and international business. Directly relevant to operating effectively within Solutions+, a Mubadala company serving government and enterprise clients across the UAE and beyond, where cross-cultural communication, institutional fluency, and sensitivity are essential QA delivery skills.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" style="background: var(--bg); padding-top: 0; padding-bottom: 80px;">
+  <div class="section-label">Academic Foundation</div>
+  <div class="section-title">Education</div>
+  <div style="padding-left: 28px; border-left: 2px solid var(--rule);">
+    <div class="tl-date">2021 – 2025</div>
+    <div class="tl-role">B.Tech, Computer Science &amp; Engineering</div>
+    <div class="tl-co">Indian Institute of Information Technology (IIIT) Kottayam</div>
+    <div style="margin-top: 12px;">
+      <div style="font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.06em; line-height: 1.9;">
+        Software Engineering &nbsp;·&nbsp; Web Technologies &nbsp;·&nbsp; Operating Systems &nbsp;·&nbsp; Computer Networks &nbsp;·&nbsp; Database Systems &nbsp;·&nbsp; Systems Design &nbsp;·&nbsp; Data Structures &nbsp;·&nbsp; Cryptography &nbsp;·&nbsp; Cybersecurity
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div>
+    <h2>Every<br><span>Requirement.</span><br>Already Done.</h2>
+    <p style="color:#9ca3af; font-size:0.85rem; margin-top:20px; line-height:1.6; max-width:380px;">
+      UAE-based, Residency Visa, available immediately. The Solutions+ QA Engineer — Business Applications role is not an aspiration — it is the same enterprise platform validation, defect management, and quality assurance work I am already delivering for UAE and Saudi Arabia government clients, applied to a Mubadala company that shapes the UAE's digital future.
+    </p>
+  </div>
+  <div class="contact-links">
+    <a class="c-link" href="mailto:georgevjr03@gmail.com">
+      <div>
+        <span class="c-label">Email</span>
+        <span class="c-val">georgevjr03@gmail.com</span>
+      </div>
+    </a>
+    <a class="c-link" href="tel:+971509382514">
+      <div>
+        <span class="c-label">Phone · WhatsApp</span>
+        <span class="c-val">+971 50 938 2514</span>
+      </div>
+    </a>
+    <a class="c-link" href="https://github.com/georgevjr03" target="_blank">
+      <div>
+        <span class="c-label">GitHub · Portfolio</span>
+        <span class="c-val">georgevjr03.github.io/SolutionsPlus</span>
+      </div>
+    </a>
+    <a class="c-link" href="#">
+      <div>
+        <span class="c-label">Location &amp; Availability</span>
+        <span class="c-val">Dubai / Abu Dhabi, UAE — Residency Visa — Immediate Start</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <p>George Varughese  ·  <span>QA Engineer — Business Applications · Solutions+ (Mubadala)</span>  ·  Abu Dhabi, UAE  ·  April 2026</p>
+</footer>
+</body>
+</html>
